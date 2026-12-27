@@ -1,0 +1,204 @@
+{
+  "entities": {
+    "Profile": {
+      "title": "Profile",
+      "description": "Single public profile document containing bio, contact info, CV metadata, and theme defaults.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 100 },
+        "initials": { "type": "string", "maxLength": 6 },
+        "title": { "type": "string", "maxLength": 200 },
+        "heroIntro": { "type": "string", "maxLength": 800 },
+        "typewriterWords": { "type": "array" },
+        "availabilityBadge": { "type": "string", "maxLength": 100 },
+        "showAvailabilityBadge": { "type": "boolean" },
+        "aboutParagraphs": { "type": "array" },
+        "careerObjective": { "type": "string", "maxLength": 600 },
+        "location": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "showPhone": { "type": "boolean" },
+        "linkedin": { "type": "string", "maxLength": 300 },
+        "github": { "type": "string", "maxLength": 300 },
+        "socialLinks": { "type": "array" },
+        "photoUrl": { "type": "string", "maxLength": 1000 },
+        "photoPath": { "type": "string", "maxLength": 400 },
+        "cvUrl": { "type": "string", "maxLength": 1000 },
+        "cvPath": { "type": "string", "maxLength": 400 },
+        "cvFileName": { "type": "string", "maxLength": 200 },
+        "cvFileSize": { "type": "number" },
+        "cvUpdatedAt": { "type": "string", "maxLength": 80 },
+        "defaultAccent": { "type": "string", "enum": ["cyan", "violet", "magenta", "emerald"] },
+        "educationStartYear": { "type": "number" }
+      },
+      "required": ["name", "title", "email", "location"]
+    },
+    "SkillCategory": {
+      "title": "SkillCategory",
+      "description": "Category grouping skill items and optional proficiency levels.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 300 },
+        "order": { "type": "number" },
+        "items": { "type": "array" }
+      },
+      "required": ["name", "order", "items"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Portfolio project showcase card data.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 120 },
+        "context": { "type": "string", "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 1200 },
+        "technologies": { "type": "array" },
+        "liveUrl": { "type": "string", "maxLength": 500 },
+        "githubUrl": { "type": "string", "maxLength": 500 },
+        "presentationUrl": { "type": "string", "maxLength": 500 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "imagePath": { "type": "string", "maxLength": 400 },
+        "featured": { "type": "boolean" },
+        "order": { "type": "number" }
+      },
+      "required": ["title", "description", "order"]
+    },
+    "Achievement": {
+      "title": "Achievement",
+      "description": "Hackathon, competition, workshop, or experience timeline entry.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["Hackathon", "Competition", "Workshop", "Award", "Experience"] },
+        "title": { "type": "string", "maxLength": 160 },
+        "organization": { "type": "string", "maxLength": 160 },
+        "date": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 800 },
+        "badgeText": { "type": "string", "maxLength": 60 },
+        "linkedProjectId": { "type": "string", "maxLength": 128 },
+        "order": { "type": "number" }
+      },
+      "required": ["type", "title", "description", "order"]
+    },
+    "Certification": {
+      "title": "Certification",
+      "description": "Certification or workshop card with optional uploaded certificate file.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 160 },
+        "issuer": { "type": "string", "maxLength": 160 },
+        "date": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 800 },
+        "fileUrl": { "type": "string", "maxLength": 1000 },
+        "filePath": { "type": "string", "maxLength": 400 },
+        "fileType": { "type": "string", "enum": ["image", "pdf", ""] },
+        "fileName": { "type": "string", "maxLength": 200 },
+        "order": { "type": "number" }
+      },
+      "required": ["title", "issuer", "order"]
+    },
+    "Education": {
+      "title": "Education",
+      "description": "Academic degree or secondary school record.",
+      "type": "object",
+      "properties": {
+        "degree": { "type": "string", "maxLength": 160 },
+        "institution": { "type": "string", "maxLength": 200 },
+        "period": { "type": "string", "maxLength": 80 },
+        "startYear": { "type": "number" },
+        "endYear": { "type": "number" },
+        "focus": { "type": "string", "maxLength": 300 },
+        "grade": { "type": "string", "maxLength": 60 },
+        "marks": { "type": "string", "maxLength": 80 },
+        "board": { "type": "string", "maxLength": 200 },
+        "coreSubjects": { "type": "string", "maxLength": 200 },
+        "highlights": { "type": "string", "maxLength": 400 },
+        "gpa": { "type": "string", "maxLength": 40 },
+        "order": { "type": "number" }
+      },
+      "required": ["degree", "institution", "period", "order"]
+    },
+    "Service": {
+      "title": "Service",
+      "description": "Freelance or collaboration service card.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 600 },
+        "deliverables": { "type": "array" },
+        "startingPrice": { "type": "string", "maxLength": 80 },
+        "iconKey": { "type": "string", "maxLength": 40 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "imagePath": { "type": "string", "maxLength": 400 },
+        "order": { "type": "number" }
+      },
+      "required": ["title", "description", "order"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Contact inquiry submitted by visitors; readable only by owner.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "service": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "budget": { "type": "string", "maxLength": 80 },
+        "message": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["name", "email", "service", "message", "read", "createdAt"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "SEO metadata, default accent theme, and section visibility toggles.",
+      "type": "object",
+      "properties": {
+        "pageTitle": { "type": "string", "maxLength": 160 },
+        "metaDescription": { "type": "string", "maxLength": 320 },
+        "canonicalUrl": { "type": "string", "maxLength": 300 },
+        "defaultAccent": { "type": "string", "enum": ["cyan", "violet", "magenta", "emerald"] },
+        "sections": { "type": "object" }
+      },
+      "required": ["pageTitle", "metaDescription", "defaultAccent", "sections"]
+    }
+  },
+  "firestore": {
+    "/profile/{docId}": {
+      "schema": { "$ref": "#/entities/Profile" },
+      "description": "Public profile document (main)."
+    },
+    "/settings/{docId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Site SEO and section visibility settings (main)."
+    },
+    "/skills/{skillId}": {
+      "schema": { "$ref": "#/entities/SkillCategory" },
+      "description": "Skill category documents."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Portfolio project documents."
+    },
+    "/achievements/{achievementId}": {
+      "schema": { "$ref": "#/entities/Achievement" },
+      "description": "Hackathon, competition, and workshop entries."
+    },
+    "/certifications/{certId}": {
+      "schema": { "$ref": "#/entities/Certification" },
+      "description": "Certification cards and uploaded document URLs."
+    },
+    "/education/{eduId}": {
+      "schema": { "$ref": "#/entities/Education" },
+      "description": "Education timeline records."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/Service" },
+      "description": "Service offerings displayed on the portfolio."
+    },
+    "/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Visitor contact form submissions (private to owner)."
+    }
+  }
+}

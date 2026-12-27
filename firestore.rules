@@ -1,0 +1,111 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_-]+$');
+    }
+
+    function isAdmin() {
+      return request.auth != null && (
+        (request.auth.token.email_verified == true && request.auth.token.email == 'af5290010@gmail.com') ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    match /admins/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow list, create, update, delete: if false;
+    }
+
+    match /profile/{docId} {
+      allow get: if isValidId(docId);
+      allow list: if true;
+      allow create, update, delete: if isAdmin() && isValidId(docId);
+    }
+
+    match /settings/{docId} {
+      allow get: if isValidId(docId);
+      allow list: if true;
+      allow create, update, delete: if isAdmin() && isValidId(docId);
+    }
+
+    match /skills/{skillId} {
+      allow get: if isValidId(skillId);
+      allow list: if true;
+      allow create, update: if isAdmin() && isValidId(skillId) &&
+        request.resource.data.name is string && request.resource.data.name.size() <= 100 &&
+        request.resource.data.items is list && request.resource.data.items.size() <= 40;
+      allow delete: if isAdmin() && isValidId(skillId);
+    }
+
+    match /projects/{projectId} {
+      allow get: if isValidId(projectId);
+      allow list: if true;
+      allow create, update: if isAdmin() && isValidId(projectId) &&
+        request.resource.data.title is string && request.resource.data.title.size() <= 120 &&
+        request.resource.data.description is string && request.resource.data.description.size() <= 1200 &&
+        request.resource.data.technologies is list && request.resource.data.technologies.size() <= 20;
+      allow delete: if isAdmin() && isValidId(projectId);
+    }
+
+    match /achievements/{achievementId} {
+      allow get: if isValidId(achievementId);
+      allow list: if true;
+      allow create, update: if isAdmin() && isValidId(achievementId) &&
+        request.resource.data.title is string && request.resource.data.title.size() <= 160 &&
+        request.resource.data.description is string && request.resource.data.description.size() <= 800;
+      allow delete: if isAdmin() && isValidId(achievementId);
+    }
+
+    match /certifications/{certId} {
+      allow get: if isValidId(certId);
+      allow list: if true;
+      allow create, update: if isAdmin() && isValidId(certId) &&
+        request.resource.data.title is string && request.resource.data.title.size() <= 160 &&
+        request.resource.data.issuer is string && request.resource.data.issuer.size() <= 160;
+      allow delete: if isAdmin() && isValidId(certId);
+    }
+
+    match /education/{eduId} {
+      allow get: if isValidId(eduId);
+      allow list: if true;
+      allow create, update: if isAdmin() && isValidId(eduId) &&
+        request.resource.data.degree is string && request.resource.data.degree.size() <= 160 &&
+        request.resource.data.institution is string && request.resource.data.institution.size() <= 200;
+      allow delete: if isAdmin() && isValidId(eduId);
+    }
+
+    match /services/{serviceId} {
+      allow get: if isValidId(serviceId);
+      allow list: if true;
+      allow create, update: if isAdmin() && isValidId(serviceId) &&
+        request.resource.data.title is string && request.resource.data.title.size() <= 120 &&
+        request.resource.data.description is string && request.resource.data.description.size() <= 600 &&
+        request.resource.data.deliverables is list && request.resource.data.deliverables.size() <= 10;
+      allow delete: if isAdmin() && isValidId(serviceId);
+    }
+
+    match /messages/{messageId} {
+      allow get: if isAdmin() && isValidId(messageId);
+      allow list: if isAdmin();
+      allow create: if isValidId(messageId) &&
+        request.resource.data.keys().hasAll(['name', 'email', 'service', 'message', 'read', 'createdAt']) &&
+        request.resource.data.keys().hasOnly(['name', 'email', 'service', 'budget', 'message', 'read', 'createdAt']) &&
+        request.resource.data.name is string && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 100 &&
+        request.resource.data.email is string && request.resource.data.email.size() >= 5 && request.resource.data.email.size() <= 160 &&
+        request.resource.data['service'] is string && request.resource.data['service'].size() >= 1 && request.resource.data['service'].size() <= 120 &&
+        (!('budget' in request.resource.data) || (request.resource.data.budget is string && request.resource.data.budget.size() <= 80)) &&
+        request.resource.data.message is string && request.resource.data.message.size() >= 10 && request.resource.data.message.size() <= 2000 &&
+        request.resource.data['read'] == false &&
+        request.resource.data.createdAt == request.time;
+      allow update: if isAdmin() && isValidId(messageId) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']) &&
+        request.resource.data['read'] is bool;
+      allow delete: if isAdmin() && isValidId(messageId);
+    }
+  }
+}
